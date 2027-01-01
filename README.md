@@ -21,7 +21,7 @@ An iOS Notes-style app for Android (plus the web/PWA version) that stays complet
 ## Running / Building
 
 ### Android APK
-If you just want to try it on Android, you can grab [`public/CowNotes.apk`](public/CowNotes.apk) directly from the repo.
+If you just want to try it on Android, you can download `CowNotes.apk` from the [Releases](https://github.com/Krrixhnaa/CowNotes/releases/latest) page (or grab [`public/CowNotes.apk`](public/CowNotes.apk) in the repo).
 
 To build the APK yourself:
 
