@@ -1,78 +1,47 @@
-# 🐮 CowNotes
+# CowNotes
 
-A modern, fast, private, and iOS-inspired notes app built with full multimedia support, drawing canvas, interactive checklists, voice memos, inline math solver, and 100% offline database portability.
+An iOS Notes-style app for Android (plus the web/PWA version) that stays completely offline on your device. No accounts, no cloud tracking, and all your notes can be backed up into one `.db` file whenever you want.
 
-Includes both the **Web/PWA client** and the **Android Native APK project**.
+## What's in it
 
----
+- **iOS Notes look & feel** — clean folders, pinned notes, recently deleted bin, dark/light mode, and smooth transitions.
+- **Offline first** — everything (notes, images, drawings, audio memos) stays stored locally on your device.
+- **Easy `.db` backup & restore** — export your whole database via Android's share sheet (Google Drive, WhatsApp, Telegram, or local storage) and import it back with merge or replace options.
+- **Checklists & folders** — interactive checkboxes with strike-throughs, custom folders, Pinned Notes, and Recently Deleted.
+- **Voice memos & dictation** — inline audio recording with animated waveform bars and speech dictation.
+- **Drawing canvas** — freehand sketching with color swatches, undo, and note embedding.
+- **Inline math** — write something like `25 * 4 =` inside a note and it solves it automatically.
+- **4-digit PIN lock** — lock private notes behind a passcode.
 
-## ✨ Features
+## Repo layout
 
-- **📱 iOS Design & Feel**: Authentic Apple Notes typography, glassmorphism headers, smooth view transitions, and clean folder organization.
-- **🔒 100% Offline & Private**: Zero cloud tracking or mandatory accounts. All notes, drawings, photos, and voice recordings remain locally stored on your device.
-- **💾 One-Tap Database Backup & Restore (.db)**:
-  - Export and share your full notes database via Android's native share sheet (Save to Google Drive, WhatsApp, Telegram, or Local Storage).
-  - Import backups with automatic conflict merging or clean replacements.
-- **✅ Interactive Checklists**: Checkboxes with smooth strike-through animations and completion counters.
-- **🎙️ Voice Memos & Audio Recording**: Inline audio recorder with animated audio wave bars and native speech dictation.
-- **🎨 Sketch & Drawing Canvas**: Freehand drawing tools with color swatches, stroke rendering, undo, and direct note embedding.
-- **🔢 Inline Math Notes Solver**: Type calculations like `25 * 4 =` and watch CowNotes solve them on the fly.
-- **🔐 PIN Lock**: Lock sensitive notes behind a 4-digit numeric passcode.
-- **🌙 Dark / Light Mode**: Instant theme switching matching system appearance.
-- **📁 Custom & System Folders**: Organize with custom folders, Pinned Notes, and Recently Deleted safety bin.
+- `android-app/` — Kotlin + WebView Android app (includes `build-apk.bat` and Gradle wrapper)
+- `public/` — Core web/PWA files (`index.html`, `css/`, `js/`, `icons/`, `sw.js`, `manifest.json`, plus a prebuilt `CowNotes.apk`)
 
----
+## Running / Building
 
-## 📁 Project Structure
+### Android APK
+If you just want to try it on Android, you can grab [`public/CowNotes.apk`](public/CowNotes.apk) directly from the repo.
 
-```text
-CowNotes/
-├── android-app/             # Native Android project (Kotlin, WebView, MediaStore, Audio Record)
-│   ├── app/
-│   │   ├── src/main/assets/ # Embedded web assets for 100% offline Android runtime
-│   │   └── src/main/java/   # Native bridges (file picker, speech, permissions)
-│   └── gradlew.bat
-├── public/                  # Core Web App / PWA assets
-│   ├── css/ios-theme.css    # Complete iOS stylesheet
-│   ├── js/app.js            # App core logic (IndexedDB, editor, math engine)
-│   ├── icons/               # App icons & vector assets
-│   └── index.html           # Main application view
-├── server.js                # Optional lightweight local Node.js server
-├── package.json
-└── README.md
-```
-
----
-
-## 🚀 Getting Started
-
-### 1. Web Version (Local)
-
-Run the optional local server:
-
-```bash
-npm install
-npm start
-```
-
-Open [http://localhost:3000](http://localhost:3000) in your browser.
-
----
-
-### 2. Android App
-
-Open the `android-app/` folder in Android Studio, or build the APK via Gradle:
+To build the APK yourself:
 
 ```bash
 cd android-app
 ./gradlew assembleDebug
 ```
 
-The compiled APK will be generated at:
-`android-app/app/build/outputs/apk/debug/app-debug.apk`
+*(On Windows, you can also run `build-apk.bat` inside `android-app/`.)* The output APK will be at `android-app/app/build/outputs/apk/debug/app-debug.apk`.
 
----
+### Web Version
+Serve the `public/` folder with any static HTTP server, for example:
 
-## 📄 License
+```bash
+cd public
+python -m http.server 3000
+```
 
-MIT License. Free to use, modify, and distribute.
+Then open `http://localhost:3000` in your browser.
+
+## License
+
+MIT — feel free to use, tweak, and build on it.
